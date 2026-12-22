@@ -1,41 +1,55 @@
-<template>
-  <button :class="$style.button" :data-layout="props.layout" :disabled="props.isDisabled" :type="props.type">
-    <slot></slot>
-  </button>
-</template>
-
 <script setup lang="ts">
-interface IProps {
+export interface IProps {
   layout?: 'primary' | 'secondary';
-  type?: 'submit' | 'button';
   isDisabled?: boolean;
+  type?: 'submit' | 'button';
 }
 
 const props = withDefaults(defineProps<IProps>(), {
   layout: 'primary',
+  isDisabled: false,
   type: 'button',
 });
 </script>
 
-<style module lang="scss">
-.button {
-  position: relative;
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-  padding: 16px 32px;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--color-white);
-  background: var(--color-primary);
-  border-radius: 16px;
+<template>
+  <button
+    class="ui-button"
+    :type="props.type"
+    :disabled="props.isDisabled"
+    :data-variant="props.layout"
+    :data-disabled="props.isDisabled"
+  >
+    <slot />
+  </button>
+</template>
 
-  &[data-layout='secondary'] {
-    color: var(--color-primary);
-    background-color: var(--color-transparent);
-    border-color: var(--color-primary);
+<style lang="scss" scoped>
+@use '../../styles/colors.scss' as *;
+
+.ui-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--is-radius);
+  cursor: pointer;
+  font: inherit;
+
+  &[data-variant='primary'] {
+    background: var(--is-primary);
+    color: #fff;
+
+    &:hover { background: var(--is-primary-hover); }
+  }
+
+  &[data-variant='secondary'] {
+    background: var(--is-secondary-bg);
+    color: var(--is-secondary-text);
+  }
+
+  &[data-disabled='true'] {
+    background: var(--is-disabled-bg);
+    color: var(--is-disabled-text);
+    cursor: not-allowed;
   }
 }
 </style>

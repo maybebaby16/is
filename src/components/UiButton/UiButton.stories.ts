@@ -1,25 +1,22 @@
-import { Meta, StoryObj } from '@storybook/vue3';
-
-import { UiButton } from '..';
-import { html } from '../../helpers';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import UiButton from './UiButton.vue';
 
 const meta: Meta<typeof UiButton> = {
+  title: 'Components/UiButton',
   component: UiButton,
-  args: {},
-  argTypes: {
-    layout: {
-      options: ['primary', 'secondary'],
-    },
-  },
 };
 
 export default meta;
+type Story = StoryObj<typeof UiButton>;
 
-export const Primary: StoryObj<typeof UiButton> = {
-  render: (args) => ({
-    components: { UiButton },
-    setup: () => ({ args }),
+export const Primary: Story = {
+  args: { layout: 'primary', type: 'button' },
+};
 
-    template: html` <UiButton v-bind="args">Текст</UiButton>`,
-  }),
+export const Secondary: Story = {
+  args: { layout: 'secondary' },
+};
+
+export const Disabled: Story = {
+  args: { layout: 'primary', isDisabled: true },
 };
